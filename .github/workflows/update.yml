@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: '0 2 * * 1'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Собрать сейчас, даже если с прошлой сборки прошло меньше 21 дня'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -23,7 +28,13 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build ru-direct.json
-        run: python3 tools/build.py --apply --min-interval-days 21
+        run: |
+          ARGS="--apply --min-interval-days 21"
+          if [ "${{ inputs.force }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          echo "запуск: build.py $ARGS"
+          python3 tools/build.py $ARGS
 
       - name: Commit if changed
         run: |
