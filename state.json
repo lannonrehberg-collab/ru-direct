@@ -1,0 +1,16 @@
+{
+  "last_build": "2026-11-16",
+  "published": 2123,
+  "added": 0,
+  "removed": 0,
+  "dropped": {
+    "syntax": 0,
+    "block": 13,
+    "zone": 12,
+    "rkn": 0
+  },
+  "rkn_check": true,
+  "rkn_suspect": [
+    "2gis.com.cy"
+  ]
+}
