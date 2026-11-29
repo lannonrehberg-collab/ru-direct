@@ -1,13 +1,13 @@
 {
-  "last_build": "2026-11-16",
-  "published": 2123,
-  "added": 0,
-  "removed": 0,
+  "last_build": "2026-11-29",
+  "published": 2422,
+  "added": 307,
+  "removed": 8,
   "dropped": {
     "syntax": 0,
-    "block": 13,
+    "block": 12,
     "zone": 12,
-    "rkn": 0
+    "rkn": 2
   },
   "rkn_check": true,
   "rkn_suspect": [
