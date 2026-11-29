@@ -10,3 +10,10 @@
 # Пример:
 #   some-new-service.ru
 #
+# 29.11.2026: приложение оплаты света НЭСК и его платёжный шлюз.
+# Симптом: приложение не открывалось и платёж не проходил, пока
+# api.nesk.ru / widget.cbrpay.ru шли через туннель (Швейцария).
+nesk.ru
+cbrpay.ru
+spaymentsplus.ru
+safepayonline.ru
