@@ -79,6 +79,19 @@ def read_lines(path):
     return out
 
 
+def write_clash_yaml(path, domains):
+    """Кладёт список в формате Clash-провайдера (behavior: domain).
+
+    Формат: первая строка `payload:`, дальше `  - 'домен'`. Такой файл mihomo
+    скачивает по HTTP сам (type: http), поэтому роутеру не нужны локальные списки.
+    """
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("payload:\n")
+        for d in domains:
+            f.write("  - '%s'\n" % d)
+
+
 def collect_v2fly():
     """Разворачивает include-ы от category-ru и возвращает множество доменов."""
     cache = {}
@@ -301,6 +314,9 @@ def main():
         f.write(json.dumps(obj, indent=2, ensure_ascii=False))
         f.write("\n")
 
+    # Тот же список в формате Clash-провайдера — его mihomo скачивает сам.
+    write_clash_yaml(os.path.join(HERE, "lists", "ru-direct.yaml"), final)
+
     new_state = {
         "last_build": today.isoformat(),
         "published": len(final),
@@ -315,6 +331,7 @@ def main():
         f.write("\n")
 
     log("записано: %s (%d доменов)" % (OUT_JSON, len(final)))
+    log("записано: lists/ru-direct.yaml (%d доменов)" % len(final))
     return 0
 
 
