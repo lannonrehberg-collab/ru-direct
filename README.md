@@ -90,3 +90,25 @@ https://raw.githubusercontent.com/lannonrehberg-collab/ru-direct/main/ru-direct.
 
 Имя файла и ветку менять нельзя: Подкоп выводит тег правила из имени файла
 в URL, при переименовании потребуется пересборка конфига на роутере.
+
+## Списки для mihomo (Flint 2)
+
+Кроме `ru-direct.json` (формат sing-box/Podkop), сборка кладёт те же списки в формате
+Clash-провайдера — их mihomo скачивает сам по HTTP, локальные файлы на роутере не нужны.
+
+| Файл | Что это | Куда идёт на роутере |
+|---|---|---|
+| `lists/ru-direct.yaml` | российские сайты | `DIRECT` |
+| `lists/russia-inside.yaml` | иностранные сайты, заблокированные в РФ | в туннель |
+
+Названия легко перепутать: **ru-direct — Россия и напрямую; russia-inside — чужое и в туннель.**
+
+Публичные URL (без авторизации):
+
+```
+https://raw.githubusercontent.com/lannonrehberg-collab/ru-direct/main/lists/ru-direct.yaml
+https://raw.githubusercontent.com/lannonrehberg-collab/ru-direct/main/lists/russia-inside.yaml
+```
+
+`ru-direct.yaml` пересобирается вместе с `ru-direct.json` (гейт 21 день), `russia-inside.yaml` —
+на каждом запуске workflow (ежедневно 03:17 UTC), источник — `itdoginfo/allow-domains`.
