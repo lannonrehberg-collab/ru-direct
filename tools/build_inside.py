@@ -66,12 +66,12 @@ def main():
         line = raw.split("#", 1)[0].strip().lower()
         if not line:
             continue
-        wildcard = line.startswith(".") or line.startswith("+.")
         d = line.lstrip("+").lstrip(".")
         if not DOMAIN_RE.match(d):
             bad.append(line)
             continue
-        seen.add("+." + d if wildcard else d)
+        # `+.` = домен и все поддомены (см. build.py: без префикса поддомены не ловятся).
+        seen.add("+." + d)
 
     if bad:
         log("! строки с неверным форматом (первые 10): %s" % bad[:10])
@@ -79,7 +79,7 @@ def main():
     domains = sorted(seen)
     if len(domains) < MIN_DOMAINS:
         raise SystemExit("доменов мало (%d < %d) — не пишу" % (len(domains), MIN_DOMAINS))
-    if MUST_HAVE not in seen:
+    if ("+." + MUST_HAVE) not in seen:
         raise SystemExit("нет %s — не похоже на их список, не пишу" % MUST_HAVE)
 
     log("russia-inside: доменов %d, битых строк %d" % (len(domains), len(bad)))
