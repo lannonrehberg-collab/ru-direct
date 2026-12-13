@@ -1,12 +1,12 @@
 name: update ru-direct
 
-# Расписание — раз в неделю по понедельникам, но сборка реально случается
-# только если с прошлой прошло 21 день (см. --min-interval-days).
-# Частый запуск без частой пересборки нужен, чтобы расписание не отключили
-# за неактивность и чтобы ручной запуск был под рукой.
+# Расписание — каждый день: список russia-inside (заблокированное за рубежом,
+# он же для туннеля) обновляется часто, его надо забирать свежим. Основной же
+# ru-direct.json пересобирается только если с прошлой сборки прошло 21 день
+# (см. --min-interval-days), поэтому частый запуск его не дёргает.
 on:
   schedule:
-    - cron: '0 2 * * 1'
+    - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -36,14 +36,17 @@ jobs:
           echo "запуск: build.py $ARGS"
           python3 tools/build.py $ARGS
 
+      - name: Build russia-inside.yaml
+        run: python3 tools/build_inside.py
+
       - name: Commit if changed
         run: |
-          if git diff --quiet -- ru-direct.json state.json; then
+          if git diff --quiet -- ru-direct.json state.json lists; then
             echo "изменений нет, коммит не нужен"
             exit 0
           fi
           git config user.name "ru-direct-bot"
           git config user.email "ru-direct-bot@users.noreply.github.com"
-          git add ru-direct.json state.json
+          git add ru-direct.json state.json lists
           git commit -m "build: обновление списка ($(date -u +%Y-%m-%d))"
           git push
