@@ -39,6 +39,37 @@ jobs:
       - name: Build russia-inside.yaml
         run: python3 tools/build_inside.py
 
+      - name: Проверить формат списков
+        run: |
+          python3 - <<'PY'
+          import sys
+          need = {
+              "lists/ru-direct.yaml": 1000,
+              "lists/russia-inside.yaml": 500,
+          }
+          ok = True
+          for path, minimum in need.items():
+              try:
+                  lines = open(path, encoding="utf-8").read().splitlines()
+              except FileNotFoundError:
+                  print("нет файла", path)
+                  ok = False
+                  continue
+              if lines[:1] != ["payload:"]:
+                  print(path, "не начинается с payload:")
+                  ok = False
+              entries = [l for l in lines[1:] if l.strip()]
+              bad = [l for l in entries if not l.lstrip().startswith("- '+.")]
+              if bad:
+                  print(path, "записи без +. :", bad[:5])
+                  ok = False
+              if len(entries) < minimum:
+                  print(path, "мало записей:", len(entries))
+                  ok = False
+              print(path, "записей:", len(entries))
+          sys.exit(0 if ok else 1)
+          PY
+
       - name: Commit if changed
         run: |
           if git diff --quiet -- ru-direct.json state.json lists; then
