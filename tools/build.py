@@ -82,14 +82,18 @@ def read_lines(path):
 def write_clash_yaml(path, domains):
     """Кладёт список в формате Clash-провайдера (behavior: domain).
 
-    Формат: первая строка `payload:`, дальше `  - 'домен'`. Такой файл mihomo
+    Формат: первая строка `payload:`, дальше `  - '+.домен'`. Такой файл mihomo
     скачивает по HTTP сам (type: http), поэтому роутеру не нужны локальные списки.
+
+    Почему `+.`: у поведения `domain` запись без префикса совпадает только с самим
+    доменом, а поддомены (`www.1c-bitrix.ru`) уже нет — проверено на флинте 13.12.2026.
+    `+.` означает «домен и все его поддомены», это и нужно.
     """
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("payload:\n")
         for d in domains:
-            f.write("  - '%s'\n" % d)
+            f.write("  - '+.%s'\n" % d)
 
 
 def collect_v2fly():
