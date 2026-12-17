@@ -17,3 +17,12 @@ nesk.ru
 cbrpay.ru
 spaymentsplus.ru
 safepayonline.ru
+
+# 17.12.2026: домены приложения «Медведь ТВ» (телевизор 192.168.9.229).
+# Добавлено в основной список ru-direct, чтобы действовали DNS-политика и маршрут DIRECT.
+tv.sm117.ru
+smarty.sm117.ru
+media34.sm117.ru
+media57.sm117.ru
+media58.sm117.ru
+media59.sm117.ru
